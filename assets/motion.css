@@ -1,0 +1,334 @@
+/* Compact scroll-pacing, responsive stage protection, subtle skip/replay HUD,
+   and reduced-motion rules scoped strictly to #where and #explode. */
+
+/* === 1. Compact scroll budget (~1.55x viewport total extra scroll across both sections) ===
+   Keeps sec.offsetHeight - innerHeight and track.offsetHeight - innerHeight well above 0
+   while giving #where enough travel to pause on each of its 4 stages. */
+#where .where-track {
+  height: calc(100vh + clamp(460px, 92vh, 960px));
+}
+
+#explode {
+  height: calc(100vh + clamp(320px, 65vh, 700px));
+}
+
+/* Preserve sticky offsets from site.css */
+#where .where-stage {
+  top: 48px;
+  height: calc(100vh - 48px);
+}
+
+#explode .stage {
+  top: 0;
+  height: 100vh;
+}
+
+/* === 2. Prevent copy / dot / canvas overlaps in #where & #explode === */
+#where:not(.seqmode) .where-copy {
+  min-height: 372px;
+  padding-bottom: 24px;
+}
+
+#where.seqmode .where-copy {
+  min-height: clamp(156px, 18vh, 188px);
+}
+
+/* Reserve clear space on the top row of .where-copy for .motion-bar */
+#where .where-copy .eyebrow {
+  padding-right: 120px;
+}
+
+#where.seqmode .where-copy .eyebrow {
+  padding-right: 200px;
+}
+
+@media (max-width: 900px) {
+  #where .where-track {
+    height: calc(100vh + clamp(460px, 90vh, 880px));
+  }
+
+  #where:not(.seqmode) .where-copy {
+    min-height: 226px;
+    padding-bottom: 22px;
+  }
+}
+
+@media (max-width: 734px) {
+  #explode {
+    height: calc(100vh + clamp(320px, 62vh, 640px));
+  }
+
+  #where.seqmode .where-copy {
+    min-height: 222px;
+    padding-bottom: 22px;
+  }
+
+  #where.seqmode .where-copy .eyebrow {
+    padding-right: 118px;
+  }
+}
+
+/* Short laptops / desktop windows: reclaim vertical headroom so #xv stays generous */
+@media (max-height: 760px) and (min-width: 735px) {
+  #explode .stage {
+    padding: 68px 0 44px;
+  }
+
+  #explode .stage-head h2 {
+    font-size: clamp(34px, 5.2vh, 48px);
+  }
+
+  #explode .progress {
+    bottom: 18px;
+  }
+}
+
+/* Landscape phones & ultra-short viewports: switch #where.seqmode and compact #explode */
+@media (max-height: 560px) and (min-width: 560px) {
+  #where .where-stage {
+    grid-template-columns: minmax(250px, 0.85fr) minmax(0, 1.35fr);
+    grid-template-rows: minmax(0, 1fr);
+    align-items: center;
+    gap: 18px;
+    padding: 12px 24px;
+  }
+
+  #where.seqmode .where-stage {
+    grid-template-columns: minmax(250px, 0.85fr) minmax(0, 1.35fr);
+    grid-template-rows: minmax(0, 1fr);
+    align-items: center;
+    gap: 18px;
+    padding: 12px 24px;
+  }
+
+  #where .where-copy,
+  #where.seqmode .where-copy {
+    min-height: 205px;
+    padding-bottom: 20px;
+  }
+
+  #where .where-copy .eyebrow,
+  #where.seqmode .where-copy .eyebrow {
+    font-size: 14px;
+    padding-right: 116px;
+  }
+
+  #where .where-step,
+  #where.seqmode .where-step {
+    top: 26px;
+  }
+
+  #where .where-step h2,
+  #where.seqmode .where-step h2 {
+    font-size: clamp(22px, 3.4vw, 28px);
+  }
+
+  #where .where-step p,
+  #where.seqmode .where-step p {
+    font-size: 13.5px;
+    margin-top: 8px;
+    line-height: 1.38;
+  }
+
+  #where .where-dots,
+  #where.seqmode .where-dots {
+    top: auto;
+    right: auto;
+    left: 0;
+    bottom: 0;
+  }
+
+  #where .where-art,
+  #where.seqmode .where-art {
+    height: 100%;
+    max-height: 100%;
+  }
+
+  #explode .stage {
+    padding: 54px 0 28px;
+  }
+
+  #explode .stage-head .eyebrow {
+    font-size: 13.5px;
+  }
+
+  #explode .stage-head h2 {
+    font-size: clamp(24px, 4vw, 32px);
+    margin-top: 2px;
+  }
+
+  #explode .progress {
+    bottom: 10px;
+  }
+}
+
+/* Narrow landscape phones where #partList is shown */
+@media (max-width: 734px) and (max-height: 520px) {
+  #explode .stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 6px 14px;
+    padding: 54px 16px 28px;
+    align-items: stretch;
+  }
+
+  #explode .stage-head {
+    grid-column: 1 / -1;
+    padding: 0;
+  }
+
+  #explode #xv,
+  #explode #explodeSvg {
+    height: 100%;
+    margin-top: 0;
+  }
+
+  #explode #partList {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 0;
+    align-content: center;
+    font-size: 11px;
+  }
+
+  #explode #partList li span {
+    display: none;
+  }
+}
+
+/* === 3. Restrained, keyboard-accessible Skip / Replay HUD === */
+.motion-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  z-index: 4;
+}
+
+#where .motion-bar {
+  position: absolute;
+  top: -2px;
+  right: 0;
+}
+
+#where.seqmode .motion-bar {
+  right: 84px;
+}
+
+#explode .motion-bar {
+  position: absolute;
+  bottom: 19px;
+  right: 40px;
+}
+
+.motion-ctl {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 980px;
+  padding: 3px 9px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+}
+
+#where .motion-ctl {
+  color: rgba(29, 29, 31, 0.56);
+}
+
+#where .motion-ctl:hover,
+#where .motion-ctl:focus-visible {
+  color: #1d1d1f;
+  background: rgba(29, 29, 31, 0.06);
+  border-color: rgba(29, 29, 31, 0.12);
+}
+
+#explode .motion-ctl {
+  color: rgba(245, 245, 247, 0.52);
+}
+
+#explode .motion-ctl:hover,
+#explode .motion-ctl:focus-visible {
+  color: #f5f5f7;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.motion-ctl[aria-disabled="true"] {
+  opacity: 0.42;
+}
+
+.motion-ctl:focus-visible {
+  outline: 2px solid #0071e3;
+  outline-offset: 2px;
+}
+
+#explode .motion-ctl:focus-visible {
+  outline-color: #2997ff;
+}
+
+@media (max-width: 734px) {
+  #where.seqmode .motion-bar {
+    right: 0;
+    top: -3px;
+  }
+
+  #explode .motion-bar {
+    bottom: 6px;
+    right: 16px;
+  }
+
+  .motion-ctl {
+    font-size: 12px;
+    padding: 3px 8px;
+  }
+}
+
+@media (max-height: 560px) and (min-width: 560px) {
+  #where.seqmode .motion-bar {
+    right: 0;
+    top: -3px;
+  }
+
+  #explode .motion-bar {
+    bottom: 4px;
+    right: 20px;
+  }
+}
+
+@media (max-width: 520px) {
+  #explode .progress {
+    left: 20px;
+    transform: none;
+  }
+}
+
+/* === 4. Reduced motion preference === */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  #where .where-step,
+  #where .where-dots i,
+  #where .where-art .lay,
+  #explode #partList li,
+  #where .motion-ctl,
+  #explode .motion-ctl {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+
+  #where .where-art .pulse,
+  #where .wtag.key i::after {
+    animation: none !important;
+  }
+}

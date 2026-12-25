@@ -1,0 +1,1343 @@
+/* Scoped industrial module styles for #project-references inside #products > .wrap */
+
+#project-references,
+#project-references *,
+#project-references *::before,
+#project-references *::after {
+  box-sizing: border-box;
+}
+
+#project-references {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 44px 0 40px;
+  padding: 34px 28px 38px;
+  border: 1px solid rgba(92, 160, 224, 0.22);
+  border-radius: 18px;
+  text-align: left;
+  scroll-margin-top: 48px;
+  color: #e6eef8;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  background:
+    radial-gradient(ellipse 76% 360px at 50% 0%, rgba(41, 151, 255, 0.11), transparent 72%),
+    linear-gradient(180deg, #070d17 0%, #050a12 58%, #070d18 100%);
+  box-shadow:
+    0 24px 56px rgba(6, 14, 28, 0.18),
+    0 2px 10px rgba(6, 14, 28, 0.08),
+    inset 0 1px 0 rgba(168, 214, 255, 0.08);
+  -webkit-font-smoothing: antialiased;
+}
+
+#project-references .ref-inner {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Header (hardened against host header / h2 / h3 / p rules) */
+#project-references header.ref-header {
+  position: static;
+  top: auto;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  z-index: auto;
+  display: block;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  padding: 0 0 14px;
+  border: 0;
+  border-bottom: 1px solid rgba(148, 184, 224, 0.14);
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+}
+
+#project-references header.ref-header::before,
+#project-references header.ref-header::after,
+#project-references h2.ref-title::before,
+#project-references h2.ref-title::after,
+#project-references h3.ref-china-heading::before,
+#project-references h3.ref-china-heading::after {
+  content: none;
+  display: none;
+}
+
+#project-references p.ref-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  padding: 0;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #4ae3ff;
+}
+
+#project-references p.ref-eyebrow::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f5a623;
+  flex-shrink: 0;
+}
+
+#project-references .ref-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+
+#project-references h2.ref-title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: clamp(26px, 3.1vw, 36px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-transform: none;
+  text-align: left;
+  color: #f5f8fc;
+}
+
+#project-references p.ref-stats {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: #849bb6;
+  letter-spacing: 0.01em;
+}
+
+#project-references p.ref-stats strong {
+  font-weight: 600;
+  color: #dce9f8;
+  font-variant-numeric: tabular-nums;
+}
+
+#project-references .ref-stats-sep {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(148, 184, 224, 0.45);
+}
+
+#project-references p.ref-subtitle {
+  margin: 8px 0 0;
+  padding: 0;
+  max-width: 72ch;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #9cb2cc;
+  text-align: left;
+}
+
+/* Interactive affordances only when JS initialized */
+#project-references:not([data-ref-init="1"]) .ref-map-toolbar,
+#project-references:not([data-ref-init="1"]) .ref-mobile-keys {
+  display: none;
+}
+
+/* Map interaction hint bar */
+#project-references .ref-map-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+#project-references p.ref-map-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #8da6c2;
+  letter-spacing: 0.01em;
+}
+
+#project-references .ref-hint-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4ae3ff;
+  box-shadow: 0 0 8px rgba(74, 227, 255, 0.7);
+  flex-shrink: 0;
+}
+
+#project-references .ref-hint-touch {
+  display: none;
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 760px) {
+  #project-references .ref-hint-desktop {
+    display: none;
+  }
+
+  #project-references .ref-hint-touch {
+    display: inline;
+  }
+}
+
+/* Map Stage (unclipped wrapper for floating popover) + Frame (rounded clip for SVG) */
+#project-references .ref-map-stage {
+  position: relative;
+  margin-top: 10px;
+  overflow: visible;
+}
+
+#project-references .ref-map-frame {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(92, 160, 224, 0.2);
+  background: #060b14;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
+}
+
+#project-references .ref-map-frame svg {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* SVG Pin Interactive States */
+#project-references .ref-map-frame svg .map-pin {
+  outline: none;
+  transition: opacity 0.22s ease, filter 0.22s ease;
+}
+
+#project-references[data-ref-init="1"] .ref-map-frame svg .map-pin {
+  cursor: pointer;
+}
+
+#project-references .ref-map-frame svg .map-pin rect,
+#project-references .ref-map-frame svg .map-pin polyline,
+#project-references .ref-map-frame svg .map-pin circle,
+#project-references .ref-map-frame svg .map-pin text {
+  transition: stroke 0.2s ease, stroke-opacity 0.2s ease, stroke-width 0.2s ease, fill 0.2s ease;
+}
+
+#project-references .ref-map-frame svg .map-pin .ref-pin-hit {
+  pointer-events: stroke;
+}
+
+#project-references .ref-map-frame svg .map-pin circle.ref-pin-hit {
+  pointer-events: all;
+}
+
+#project-references .ref-map-frame svg .map-pin .ref-pin-ping {
+  fill: none;
+  stroke: #4ae3ff;
+  stroke-width: 1.5;
+  opacity: 0;
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+#project-references.is-entered .ref-map-frame svg .map-pin .ref-pin-ping {
+  animation: refPinPingOnce 0.95s cubic-bezier(0.16, 1, 0.3, 1) var(--ref-pin-delay, 0ms) 1 both;
+}
+
+#project-references.is-entered .ref-map-frame svg .map-pin polyline.ref-leader-anim {
+  animation: refLeaderDrawOnce 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--ref-pin-delay, 0ms) 1 both;
+}
+
+#project-references .ref-map-stage.has-active svg .map-pin:not(.is-active) {
+  opacity: 0.44;
+}
+
+#project-references[data-ref-init="1"] .ref-map-frame svg .map-pin:hover,
+#project-references[data-ref-init="1"] .ref-map-frame svg .map-pin:focus-visible,
+#project-references .ref-map-frame svg .map-pin.is-active {
+  opacity: 1;
+  filter: drop-shadow(0 0 8px rgba(74, 227, 255, 0.52));
+}
+
+#project-references[data-ref-init="1"] .ref-map-frame svg .map-pin:hover rect,
+#project-references[data-ref-init="1"] .ref-map-frame svg .map-pin:focus-visible rect,
+#project-references .ref-map-frame svg .map-pin.is-active rect {
+  stroke: #72ecff;
+  stroke-width: 1.6;
+  fill: #0f2442;
+}
+
+#project-references[data-ref-init="1"] .ref-map-frame svg .map-pin:focus-visible rect {
+  stroke: #b5f4ff;
+  stroke-width: 2;
+}
+
+#project-references[data-ref-init="1"] .ref-map-frame svg .map-pin:hover polyline,
+#project-references[data-ref-init="1"] .ref-map-frame svg .map-pin:focus-visible polyline,
+#project-references .ref-map-frame svg .map-pin.is-active polyline {
+  stroke: #85f0ff;
+  stroke-opacity: 1;
+  stroke-width: 1.9;
+}
+
+#project-references[data-ref-init="1"] .ref-map-frame svg .map-pin:hover circle:not(.ref-pin-hit):not(.ref-pin-ping),
+#project-references[data-ref-init="1"] .ref-map-frame svg .map-pin:focus-visible circle:not(.ref-pin-hit):not(.ref-pin-ping),
+#project-references .ref-map-frame svg .map-pin.is-active circle:not(.ref-pin-hit):not(.ref-pin-ping) {
+  stroke: #8df2ff;
+  stroke-opacity: 1;
+}
+
+/* Desktop Floating Popover (pointer-events: none prevents flicker & stealing hover) */
+#project-references .ref-popover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: 332px;
+  max-width: calc(100% - 12px);
+  padding: 13px 15px 14px;
+  border-radius: 11px;
+  border: 1px solid rgba(74, 227, 255, 0.38);
+  background: rgba(8, 16, 30, 0.96);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 20px 44px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(74, 227, 255, 0.08),
+    inset 0 1px 0 rgba(168, 228, 255, 0.14);
+  color: #e8f1fc;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 6px, 0);
+  transition: opacity 0.16s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.16s;
+}
+
+#project-references .ref-popover[data-side="left"] {
+  transform: translate3d(6px, 0, 0);
+}
+
+#project-references .ref-popover[data-side="right"] {
+  transform: translate3d(-6px, 0, 0);
+}
+
+#project-references .ref-popover[data-side="top"] {
+  transform: translate3d(0, 6px, 0);
+}
+
+#project-references .ref-popover[data-side="bottom"] {
+  transform: translate3d(0, -6px, 0);
+}
+
+#project-references .ref-popover.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.16s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0s;
+}
+
+/* Shared Detail Card Header & Records (used in both Popover and Mobile Dock) */
+#project-references .ref-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(148, 184, 224, 0.16);
+}
+
+#project-references .ref-detail-country {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+#project-references .ref-detail-code {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #4ae3ff;
+  font-variant-numeric: tabular-nums;
+}
+
+#project-references .ref-detail-name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #f6faff;
+  overflow-wrap: anywhere;
+}
+
+#project-references .ref-detail-head-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+#project-references .ref-detail-count {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(74, 227, 255, 0.12);
+  border: 1px solid rgba(74, 227, 255, 0.24);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8eeeff;
+  white-space: nowrap;
+}
+
+#project-references .ref-detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+#project-references .ref-detail-item {
+  padding-top: 10px;
+  border-top: 1px dashed rgba(148, 184, 224, 0.16);
+}
+
+#project-references .ref-detail-item:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+#project-references .ref-detail-item-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+#project-references .ref-detail-project {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.32;
+  color: #e4effb;
+  overflow-wrap: anywhere;
+}
+
+#project-references .ref-detail-year {
+  flex-shrink: 0;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(148, 184, 224, 0.1);
+  border: 1px solid rgba(148, 184, 224, 0.2);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #a9c3df;
+  font-variant-numeric: tabular-nums;
+}
+
+#project-references .ref-detail-buyer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 7px;
+  margin-top: 5px;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+
+#project-references .ref-detail-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6d85a3;
+}
+
+#project-references .ref-detail-buyer {
+  color: #b8cde3;
+  overflow-wrap: anywhere;
+}
+
+#project-references .ref-detail-models {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 7px;
+}
+
+#project-references .ref-detail-model-pill {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(41, 151, 255, 0.11);
+  border: 1px solid rgba(74, 227, 255, 0.28);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.25;
+  color: #a9e7fd;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Mobile Location Index Strip & Docked Detail Panel (hidden on desktop) */
+#project-references .ref-mobile-keys {
+  display: none;
+}
+
+#project-references .ref-detail-dock {
+  display: none;
+}
+
+#project-references button.ref-dock-close {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 184, 224, 0.24);
+  background: rgba(15, 28, 48, 0.85);
+  color: #b7cce3;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+#project-references button.ref-dock-close:hover,
+#project-references button.ref-dock-close:focus-visible {
+  background: rgba(41, 151, 255, 0.18);
+  border-color: #4ae3ff;
+  color: #ffffff;
+  outline: none;
+}
+
+/* Export Records Table (hardened against host table/th/td/tr rules) */
+#project-references .ref-export-block {
+  margin-top: 18px;
+}
+
+#project-references table.ref-table {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+  background: transparent;
+  box-shadow: none;
+}
+
+#project-references .ref-table thead,
+#project-references .ref-table tbody {
+  background: transparent;
+  border: 0;
+}
+
+#project-references .ref-table thead th {
+  padding: 0 12px 9px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(148, 184, 224, 0.22);
+  background: transparent;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left;
+  color: #748aa6;
+  vertical-align: bottom;
+}
+
+#project-references .ref-table--export thead th:first-child {
+  padding-left: 10px;
+}
+
+#project-references .ref-table thead th:last-child {
+  padding-right: 0;
+}
+
+#project-references .ref-table tbody tr,
+#project-references .ref-table tbody tr:nth-child(even),
+#project-references .ref-table tbody tr:nth-child(odd) {
+  background: transparent;
+  border: 0;
+  transition: background-color 0.16s ease;
+}
+
+#project-references .ref-table tbody tr:hover {
+  background-color: rgba(41, 151, 255, 0.06);
+}
+
+#project-references #export-records tr.is-active {
+  background-color: rgba(41, 151, 255, 0.13);
+}
+
+#project-references .ref-table tbody td {
+  padding: 9px 12px 9px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(148, 184, 224, 0.1);
+  background: transparent;
+  box-shadow: none;
+  vertical-align: middle;
+  overflow-wrap: break-word;
+  word-break: normal;
+  line-height: 1.32;
+}
+
+#project-references #export-records td:first-child {
+  padding-left: 10px;
+  transition: box-shadow 0.16s ease;
+}
+
+#project-references #export-records tr.is-active td:first-child {
+  box-shadow: inset 3px 0 0 #4ae3ff;
+}
+
+#project-references .ref-table tbody td:last-child {
+  padding-right: 0;
+}
+
+/* Export column proportions: fits "11 Papua New Guinea" & 3x "BSZZ-22B2" cleanly inside .wrap */
+#project-references .ref-table--export th:nth-child(1) { width: 20.5%; }
+#project-references .ref-table--export th:nth-child(2) { width: 22.0%; }
+#project-references .ref-table--export th:nth-child(3) { width: 9.0%; }
+#project-references .ref-table--export th:nth-child(4) { width: 24.0%; }
+#project-references .ref-table--export th:nth-child(5) { width: 24.5%; }
+
+/* Country column */
+#project-references #export-records td:nth-child(1) {
+  white-space: normal;
+}
+
+#project-references #export-records td:nth-child(1) > span {
+  display: inline-block;
+  min-width: 22px;
+  margin-right: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #4ae3ff;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  vertical-align: baseline;
+  transition: color 0.16s ease;
+}
+
+#project-references #export-records td:nth-child(1) > strong {
+  font-size: 15px;
+  font-weight: 600;
+  color: #f3f7fd;
+  letter-spacing: -0.01em;
+  vertical-align: baseline;
+  transition: color 0.16s ease;
+}
+
+#project-references #export-records tr.is-active td:nth-child(1) > span {
+  color: #88f1ff;
+}
+
+#project-references #export-records tr.is-active td:nth-child(1) > strong {
+  color: #ffffff;
+}
+
+/* Project column */
+#project-references #export-records td:nth-child(2) {
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.32;
+  color: #d0deef;
+}
+
+/* Shipped column */
+#project-references #export-records td:nth-child(3) {
+  font-size: 13px;
+  font-weight: 500;
+  color: #889eb8;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Buyer column */
+#project-references #export-records td:nth-child(4) {
+  font-size: 13px;
+  line-height: 1.32;
+  color: #9fb4cc;
+}
+
+/* Model pills */
+#project-references #export-records td:nth-child(5) > span,
+#project-references #china-records td:nth-child(4) > span {
+  display: inline-block;
+  margin: 1.5px 4px 1.5px 0;
+  padding: 2px 5.5px;
+  border-radius: 4px;
+  background: rgba(41, 151, 255, 0.09);
+  border: 1px solid rgba(74, 227, 255, 0.24);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.25;
+  color: #a4e4fc;
+  white-space: nowrap;
+}
+
+#project-references #export-records td:nth-child(5) > span:last-child,
+#project-references #china-records td:nth-child(4) > span:last-child {
+  margin-right: 0;
+}
+
+/* Domestic Records Tail Section */
+#project-references .ref-china-block {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(148, 184, 224, 0.14);
+}
+
+#project-references h3.ref-china-heading {
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: left;
+  color: #8298b3;
+}
+
+#project-references .ref-table--china th:nth-child(1) { width: 10%; }
+#project-references .ref-table--china th:nth-child(2) { width: 33%; }
+#project-references .ref-table--china th:nth-child(3) { width: 32.5%; }
+#project-references .ref-table--china th:nth-child(4) { width: 24.5%; }
+
+#project-references .ref-table--china tbody td {
+  padding: 8px 12px 8px 0;
+  border-bottom-color: rgba(148, 184, 224, 0.08);
+}
+
+#project-references #china-records td:nth-child(1) {
+  font-size: 13px;
+  color: #8096b0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#project-references #china-records td:nth-child(2) {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #c0d0e4;
+}
+
+#project-references #china-records td:nth-child(3) {
+  font-size: 13px;
+  color: #93a8c2;
+}
+
+/* One-shot entrance keyframes (no permanent animations) */
+@keyframes refPinPingOnce {
+  0% {
+    opacity: 0.82;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.85);
+  }
+}
+
+@keyframes refLeaderDrawOnce {
+  0% {
+    stroke-dashoffset: var(--ref-leader-len, 90);
+    stroke-opacity: 0.25;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    stroke-opacity: 0.86;
+  }
+}
+
+@keyframes refDockReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 5px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Tablet layout (761px - 980px) */
+@media (max-width: 980px) {
+  #project-references {
+    margin-top: 36px;
+    margin-bottom: 40px;
+    padding: 28px 22px 32px;
+    border-radius: 16px;
+  }
+
+  #project-references .ref-table--export th:nth-child(1) { width: 21.5%; }
+  #project-references .ref-table--export th:nth-child(2) { width: 22.0%; }
+  #project-references .ref-table--export th:nth-child(3) { width: 10.0%; }
+  #project-references .ref-table--export th:nth-child(4) { width: 23.5%; }
+  #project-references .ref-table--export th:nth-child(5) { width: 23.0%; }
+
+  #project-references #export-records td:nth-child(1) > span {
+    min-width: 20px;
+    margin-right: 6px;
+    font-size: 11.5px;
+  }
+
+  #project-references #export-records td:nth-child(1) > strong {
+    font-size: 14.5px;
+  }
+
+  #project-references .ref-table thead th,
+  #project-references .ref-table tbody td {
+    padding-right: 10px;
+  }
+
+  #project-references .ref-popover {
+    width: 300px;
+  }
+}
+
+/* Mobile layout (320px - 760px): subtle negative expansion inside .wrap without horizontal overflow */
+@media (max-width: 760px) {
+  #project-references {
+    width: calc(100% + 20px);
+    margin: 28px -10px 24px;
+    padding: 22px 14px 26px;
+    border-radius: 14px;
+  }
+
+  #project-references header.ref-header {
+    padding-bottom: 12px;
+  }
+
+  #project-references p.ref-subtitle {
+    font-size: 13px;
+  }
+
+  #project-references .ref-map-stage {
+    margin-top: 10px;
+  }
+
+  #project-references .ref-map-frame {
+    border-radius: 10px;
+  }
+
+  #project-references .ref-map-frame svg .map-pin polyline,
+  #project-references .ref-map-frame svg .map-pin circle {
+    stroke-width: 1.5;
+  }
+
+  /* On mobile, hide floating overlay and use dedicated docked detail card */
+  #project-references .ref-popover {
+    display: none;
+  }
+
+  #project-references .ref-mobile-keys {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 8px 10px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(74, 227, 255, 0.35) transparent;
+    border-radius: 10px;
+    background: rgba(8, 14, 24, 0.94);
+    border: 1px solid rgba(92, 160, 224, 0.18);
+  }
+
+  #project-references .ref-mobile-keys::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  #project-references .ref-mobile-keys::-webkit-scrollbar-thumb {
+    background: rgba(74, 227, 255, 0.35);
+    border-radius: 999px;
+  }
+
+  #project-references .ref-mobile-keys::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  #project-references .ref-mobile-keys > button,
+  #project-references .ref-mobile-keys > span {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 5px;
+    max-width: 100%;
+    min-height: 34px;
+    margin: 0;
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: rgba(15, 28, 48, 0.95);
+    border: 1px solid rgba(74, 227, 255, 0.22);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.25;
+    text-align: left;
+    white-space: nowrap;
+    color: #eaf2fc;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  #project-references .ref-mobile-keys > button > b,
+  #project-references .ref-mobile-keys > span > b {
+    color: #4ae3ff;
+    font-weight: 700;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #project-references .ref-mobile-keys > button:focus-visible {
+    outline: 2px solid #8ef1ff;
+    outline-offset: 1px;
+  }
+
+  #project-references .ref-mobile-keys > button.is-active {
+    background: rgba(41, 151, 255, 0.22);
+    border-color: #4ae3ff;
+    color: #ffffff;
+    box-shadow: 0 0 0 1px rgba(74, 227, 255, 0.25);
+  }
+
+  #project-references .ref-mobile-keys > button.is-active > b {
+    color: #9ff4ff;
+  }
+
+  #project-references .ref-detail-dock.is-open {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 10px;
+    padding: 13px 14px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(74, 227, 255, 0.36);
+    background: rgba(9, 18, 34, 0.98);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+    animation: refDockReveal 0.18s cubic-bezier(0.16, 1, 0.3, 1) 1 both;
+  }
+
+  #project-references .ref-export-block {
+    margin-top: 14px;
+    border-top: 1px solid rgba(148, 184, 224, 0.18);
+  }
+
+  /* Transform tables into stacked blocks with zero horizontal scroll */
+  #project-references table.ref-table,
+  #project-references .ref-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  #project-references .ref-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  #project-references .ref-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 10px;
+    align-items: baseline;
+    padding: 10px 8px 10px 10px;
+    border-bottom: 1px solid rgba(148, 184, 224, 0.12);
+  }
+
+  #project-references .ref-table tbody tr:hover {
+    background-color: transparent;
+  }
+
+  #project-references #export-records tr.is-active {
+    background-color: rgba(41, 151, 255, 0.12);
+    box-shadow: inset 3px 0 0 #4ae3ff;
+  }
+
+  #project-references #export-records td:first-child {
+    padding-left: 0;
+  }
+
+  #project-references #export-records tr.is-active td:first-child {
+    box-shadow: none;
+  }
+
+  #project-references .ref-table tbody td {
+    display: block;
+    padding: 0;
+    border-bottom: 0;
+    min-width: 0;
+  }
+
+  #project-references #export-records td:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  #project-references #export-records td:nth-child(1) > span {
+    min-width: 20px;
+    margin-right: 6px;
+    font-size: 12px;
+  }
+
+  #project-references #export-records td:nth-child(1) > strong {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  #project-references #export-records td:nth-child(3) {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+    font-size: 12px;
+  }
+
+  #project-references #export-records td:nth-child(2) {
+    grid-column: 1 / -1;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  #project-references #export-records td:nth-child(4) {
+    grid-column: 1 / -1;
+    font-size: 12px;
+    color: #889eb8;
+    overflow-wrap: anywhere;
+  }
+
+  #project-references #export-records td:nth-child(5) {
+    grid-column: 1 / -1;
+    margin-top: 2px;
+  }
+
+  #project-references #export-records td:nth-child(5) > span,
+  #project-references #china-records td:nth-child(4) > span {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  /* Domestic mobile grid order */
+  #project-references .ref-china-block {
+    margin-top: 24px;
+    padding-top: 18px;
+  }
+
+  #project-references .ref-table--china tbody tr {
+    padding: 9px 0;
+  }
+
+  #project-references #china-records td:nth-child(2) {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 13.5px;
+    overflow-wrap: anywhere;
+  }
+
+  #project-references #china-records td:nth-child(1) {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+    font-size: 12px;
+  }
+
+  #project-references #china-records td:nth-child(3) {
+    grid-column: 1 / -1;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  #project-references #china-records td:nth-child(4) {
+    grid-column: 1 / -1;
+    margin-top: 2px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  #project-references,
+  #project-references * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  #project-references .ref-map-frame svg .map-pin .ref-pin-ping {
+    display: none;
+  }
+
+  #project-references .ref-map-frame svg .map-pin polyline,
+  #project-references .ref-map-frame svg .map-pin polyline.ref-leader-anim {
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+/* Scoped flag styles for #project-references (companion to project-map.css) */
+
+/* SVG map pin flags: never intercept pointer/touch events */
+#project-references .ref-map-frame svg .map-pin image.ref-pin-flag {
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Mobile location index strip flags */
+#project-references .ref-mobile-keys > button > img.ref-key-flag {
+  display: block;
+  flex: 0 0 auto;
+  width: 20px;
+  min-width: 20px;
+  max-width: none;
+  height: 15px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  object-fit: contain;
+  box-shadow: 0 0 0 1px rgba(148, 184, 224, 0.22);
+  pointer-events: none;
+  user-select: none;
+}
+
+#project-references .ref-mobile-keys > button.is-active > img.ref-key-flag {
+  box-shadow: 0 0 0 1px rgba(142, 238, 255, 0.5);
+}
+
+/* Detail header alignment & flag badge (popover + mobile dock) */
+#project-references .ref-detail-country {
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+#project-references .ref-detail-name {
+  min-width: 0;
+}
+
+#project-references .ref-detail-head-meta,
+#project-references button.ref-dock-close {
+  flex: 0 0 auto;
+}
+
+#project-references .ref-detail-country > img.ref-detail-flag {
+  display: block;
+  flex: 0 0 auto;
+  width: 24px;
+  min-width: 24px;
+  max-width: none;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 2.5px;
+  object-fit: contain;
+  box-shadow: 0 0 0 1px rgba(148, 184, 224, 0.22);
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 420px) {
+  #project-references .ref-detail-head {
+    gap: 8px;
+  }
+
+  #project-references .ref-detail-head-meta {
+    gap: 6px;
+  }
+
+  #project-references .ref-detail-name {
+    font-size: 15px;
+  }
+}
+
+/*! Flag artwork: flag-icons 7.9.0, https://github.com/lipis/flag-icons
+The MIT License (MIT)
+
+Copyright (c) 2013 Panayiotis Lipiridis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the Software, and to permit persons to whom the Software is furnished to do
+so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+
+/* Enlarged module & flag overrides (append after project-map.css) */
+
+/* Detail card header: 30x22.5 flag, 18px title with natural wrapping, keep count & close intact */
+#project-references .ref-detail-country > img.ref-detail-flag {
+  width: 30px;
+  min-width: 30px;
+  height: 22.5px;
+  border-radius: 3px;
+}
+
+#project-references .ref-detail-name {
+  font-size: 18px;
+  line-height: 1.25;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+/* Mobile location keys strip flag: 26x19.5 */
+#project-references .ref-mobile-keys > button > img.ref-key-flag {
+  width: 26px;
+  min-width: 26px;
+  height: 19.5px;
+  border-radius: 2.5px;
+}
+
+/* Desktop (> 980px): center & widen #project-references up to 1220px without transform or horizontal scroll */
+@media (min-width: 981px) {
+  #project-references {
+    --ref-expanded-width: clamp(100%, calc(100vw - 56px), 1220px);
+    width: var(--ref-expanded-width);
+    max-width: none;
+    margin-left: calc((100% - var(--ref-expanded-width)) / 2);
+    margin-right: calc((100% - var(--ref-expanded-width)) / 2);
+  }
+}
+
+/* Mobile (<= 760px): 15px key buttons (>= 42px height) & 17px detail title (overrides <= 420px 15px) */
+@media (max-width: 760px) {
+  #project-references .ref-mobile-keys {
+    gap: 8px;
+  }
+
+  #project-references .ref-mobile-keys > button,
+  #project-references .ref-mobile-keys > span {
+    gap: 7px;
+    min-height: 42px;
+    padding: 7px 12px;
+    font-size: 15px;
+  }
+
+  #project-references .ref-detail-name {
+    font-size: 17px;
+  }
+}
+
+/* Enlarged flag & typography overrides (append after project-map.css) */
+
+/* Detail header: 32x24 flag, 19px title */
+#project-references .ref-detail-country > img.ref-detail-flag {
+  width: 32px;
+  min-width: 32px;
+  height: 24px;
+}
+
+#project-references .ref-detail-name {
+  font-size: 19px;
+}
+
+/* Mobile location keys strip flag: 28x21 */
+#project-references .ref-mobile-keys > button > img.ref-key-flag {
+  width: 28px;
+  min-width: 28px;
+  height: 21px;
+}
+
+/* Mobile (<= 760px): 16px key buttons (>= 44px height) & 18px detail title */
+@media (max-width: 760px) {
+  #project-references .ref-mobile-keys > button,
+  #project-references .ref-mobile-keys > span {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  #project-references .ref-detail-name {
+    font-size: 18px;
+  }
+}
+
+/* Very narrow screens (<= 360px, e.g. 320px): keep 17px detail title & slight gap trim so long words do not split */
+@media (max-width: 360px) {
+  #project-references .ref-detail-dock.is-open {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  #project-references .ref-detail-head,
+  #project-references .ref-detail-country {
+    gap: 6px;
+  }
+
+  #project-references .ref-detail-name {
+    font-size: 17px;
+  }
+
+  #project-references .ref-detail-count {
+    padding: 2px 6px;
+  }
+}
