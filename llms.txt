@@ -16,7 +16,8 @@
    - Application: Oil-tight secondary lead-out interface on oil-immersed power transformer CT turrets
    - URL: https://www.shanchengelectric.com/products/terminal-plates.html
 2. **Sealed Terminal Boxes for Transformer Bushing CTs**
-   - Models: BSZZ-5B0 (single outlet), BSZZ-B1 series (two/three cable outlets), BSZZ-B2 series (two/three cable outlets)
+   - Models: BSZZ-5B0 (single outlet), BSZZ-B1 series (two/three cable outlets), BSZZ-B2 series (two/three cable outlets); housing-only supply and custom pure copper housings also available
+   - Optional Seals & Upgrades: Fluorosilicone rubber (FVMQ), Fluoroelastomer (FKM / Viton), Acrylic rubber (ACM), ISO 12944 C5 marine/heavy anti-corrosion coating, 316 stainless steel cable glands, pre-insulated crimp terminals, 16 mm² copper grounding wire, custom 3+ cable outlets
    - Application: Complete powder-coated sealed housing with locking cover, O-ring gasket, and cast-epoxy terminal plate bolted onto transformer CT turret flange
    - URL: https://www.shanchengelectric.com/products/terminal-boxes.html
 3. **Bushing Current Transformers & UHV Transformer Components**
