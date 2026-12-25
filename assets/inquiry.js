@@ -39,7 +39,7 @@
   form.addEventListener('input', reset);
   form.addEventListener('change', reset);
   form.addEventListener('reset', reset);
-  form.addEventListener('submit', event => {
+  form.addEventListener('submit', async event => {
     event.preventDefault();
     const data = new FormData(form);
     const get = key => String(data.get(key) || '').trim();
@@ -78,9 +78,55 @@
         mailtoTruncated = true;
       }
     }
-    status.textContent = mailtoTruncated
-      ? 'Full draft ready below. Because the message is long, use Copy text or Download .txt and send to ' + SALES_EMAIL + '.'
-      : 'Draft ready for ' + SALES_EMAIL + '. Open in your email app, or copy / download it.';
+
+    /* Send inquiry directly to sales@shanchengelectric.com via FormSubmit AJAX; fall back to mailto draft if unavailable. */
+    const emailVal = get('email');
+    let delivered = false;
+    if (emailVal && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(emailVal) && location.protocol.startsWith('http')) {
+      submit.disabled = true;
+      const origLabel = submit.textContent;
+      submit.textContent = 'Sending inquiry…';
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 12000);
+        const res = await fetch('https://formsubmit.co/ajax/' + SALES_EMAIL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          signal: ctrl.signal,
+          body: JSON.stringify({
+            _subject: '[Website Inquiry] ' + subject,
+            _replyto: emailVal,
+            _template: 'table',
+            _captcha: 'false',
+            Request: req,
+            Product: product,
+            Model: get('model') || '-',
+            AnnualQuantity: get('qty') || '-',
+            BuyerName: get('name') || '-',
+            Company: get('company') || '-',
+            Email: emailVal,
+            Country: get('country') || '-',
+            Message: get('msg') || '-'
+          })
+        });
+        clearTimeout(timer);
+        if (res.ok) {
+          const json = await res.json().catch(() => ({}));
+          if (json && (json.success === 'true' || json.success === true)) delivered = true;
+        }
+      } catch {
+        delivered = false;
+      } finally {
+        submit.disabled = false;
+        submit.textContent = origLabel;
+      }
+    }
+
+    status.textContent = delivered
+      ? 'Inquiry sent directly to ' + SALES_EMAIL + '. We will reply within 1 business day (copy saved below for your records).'
+      : (mailtoTruncated
+        ? 'Full draft ready below. Because the message is long, use Copy text or Download .txt and send to ' + SALES_EMAIL + '.'
+        : 'Draft ready for ' + SALES_EMAIL + '. Open in your email app, or copy / download it.');
     result.hidden = false;
     output.focus({ preventScroll: true });
     result.scrollIntoView({ block: 'nearest' });
