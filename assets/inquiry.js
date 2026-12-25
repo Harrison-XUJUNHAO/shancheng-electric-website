@@ -31,7 +31,9 @@
   const result = $('#draftResult'), output = $('#draftText'), status = $('#draftStatus');
   const emailLink = $('#emailDraft');
   const submit = $('button[type=submit]');
+  let submitting = false;
   const reset = () => {
+    if (submitting) return;
     result.hidden = true;
     status.textContent = output.value = '';
     if (emailLink) emailLink.href = 'mailto:' + SALES_EMAIL;
@@ -41,8 +43,10 @@
   form.addEventListener('reset', reset);
   form.addEventListener('submit', async event => {
     event.preventDefault();
+    if (submitting) return;
     const data = new FormData(form);
     const get = key => String(data.get(key) || '').trim();
+    const honeyVal = get('_honey');
     const selected = key => form.elements.namedItem(key).selectedOptions[0].textContent;
     const req = selected('req'), product = selected('product');
     const interest = {
@@ -61,8 +65,9 @@
       'Dear Shancheng Electric team,', interest[get('req')], details.join('\n'),
       get('msg'), 'Best regards,' + (signature ? '\n' + signature : '')
     ].filter(Boolean).join('\n\n');
-    output.value = ['To: ' + SALES_EMAIL, 'Subject: ' + subject, '', body].join('\n');
+    const draftContent = ['To: ' + SALES_EMAIL, 'Subject: ' + subject, '', body].join('\n');
 
+    let mailtoHref = 'mailto:' + SALES_EMAIL;
     let mailtoTruncated = false;
     if (emailLink) {
       try {
@@ -72,9 +77,9 @@
         const tailNote = '\n\n[Truncated for mailto link — please copy full text from the page.]';
         const bodyPart = encodeCap(body, bodyBudget, tailNote);
         mailtoTruncated = subPart.truncated || bodyPart.truncated;
-        emailLink.href = prefix + subPart.encoded + '&body=' + bodyPart.encoded;
+        mailtoHref = prefix + subPart.encoded + '&body=' + bodyPart.encoded;
       } catch {
-        emailLink.href = 'mailto:' + SALES_EMAIL;
+        mailtoHref = 'mailto:' + SALES_EMAIL;
         mailtoTruncated = true;
       }
     }
@@ -82,51 +87,59 @@
     /* Send inquiry directly to sales@shanchengelectric.com via FormSubmit AJAX; fall back to mailto draft if unavailable. */
     const emailVal = get('email');
     let delivered = false;
-    if (emailVal && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(emailVal) && location.protocol.startsWith('http')) {
-      submit.disabled = true;
-      const origLabel = submit.textContent;
-      submit.textContent = 'Sending inquiry…';
-      try {
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 12000);
-        const res = await fetch('https://formsubmit.co/ajax/' + SALES_EMAIL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          signal: ctrl.signal,
-          body: JSON.stringify({
-            _subject: '[Website Inquiry] ' + subject,
-            _replyto: emailVal,
-            _template: 'table',
-            _captcha: 'false',
-            Request: req,
-            Product: product,
-            Model: get('model') || '-',
-            AnnualQuantity: get('qty') || '-',
-            BuyerName: get('name') || '-',
-            Company: get('company') || '-',
-            Email: emailVal,
-            Country: get('country') || '-',
-            Message: get('msg') || '-'
-          })
-        });
-        clearTimeout(timer);
-        if (res.ok) {
-          const json = await res.json().catch(() => ({}));
-          if (json && (json.success === 'true' || json.success === true)) delivered = true;
+    submitting = true;
+    try {
+      if (!honeyVal && emailVal && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(emailVal) && location.protocol.startsWith('http')) {
+        submit.disabled = true;
+        const origLabel = submit.textContent;
+        submit.textContent = 'Sending inquiry…';
+        try {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 6000);
+          const res = await fetch('https://formsubmit.co/ajax/' + SALES_EMAIL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            signal: ctrl.signal,
+            body: JSON.stringify({
+              _subject: '[Website Inquiry] ' + subject,
+              _replyto: emailVal,
+              _template: 'table',
+              _captcha: 'false',
+              _honey: honeyVal,
+              Request: req,
+              Product: product,
+              Model: get('model') || '-',
+              AnnualQuantity: get('qty') || '-',
+              BuyerName: get('name') || '-',
+              Company: get('company') || '-',
+              Email: emailVal,
+              Country: get('country') || '-',
+              Message: get('msg') || '-'
+            })
+          });
+          clearTimeout(timer);
+          if (res.ok) {
+            const json = await res.json().catch(() => ({}));
+            if (json && (json.success === 'true' || json.success === true)) delivered = true;
+          }
+        } catch {
+          delivered = false;
+        } finally {
+          submit.disabled = false;
+          submit.textContent = origLabel;
         }
-      } catch {
-        delivered = false;
-      } finally {
-        submit.disabled = false;
-        submit.textContent = origLabel;
       }
+    } finally {
+      submitting = false;
     }
 
+    output.value = draftContent;
+    if (emailLink) emailLink.href = mailtoHref;
     status.textContent = delivered
       ? 'Inquiry sent directly to ' + SALES_EMAIL + '. We will reply within 1 business day (copy saved below for your records).'
       : (mailtoTruncated
         ? 'Full draft ready below. Because the message is long, use Copy text or Download .txt and send to ' + SALES_EMAIL + '.'
-        : 'Draft ready for ' + SALES_EMAIL + '. Open in your email app, or copy / download it.');
+        : 'Draft ready for ' + SALES_EMAIL + '. Open in your email app (attach drawings there), or copy / download it.');
     result.hidden = false;
     output.focus({ preventScroll: true });
     result.scrollIntoView({ block: 'nearest' });
@@ -156,9 +169,9 @@
   submit.disabled = false;
   const hint = $('#draftHint');
   hint.textContent = '';
-  hint.append('Prepares an inquiry addressed to ');
+  hint.append('Submits your inquiry directly to ');
   const a = document.createElement('a');
   a.href = 'mailto:' + SALES_EMAIL;
   a.textContent = SALES_EMAIL;
-  hint.append(a, '. Open it in your email app (attach drawings there), or copy / download the text.');
+  hint.append(a, ' (via FormSubmit) and prepares a local draft below so you can also attach CAD drawings in your email app.');
 })();

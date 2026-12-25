@@ -6,7 +6,8 @@
 <title>Contact &amp; Request a Quote — CT Terminal Plates, Boxes &amp; Transformers | Shancheng Electric</title>
 <meta name="description" content="Prepare a draft request for a quotation, sample or CAD drawings for BSZZ CT terminal plates, B0 / B1 / B2 terminal boxes, LR(B) bushing CTs and 0.66–35 kV instrument transformers from Shancheng Electric, Chongqing, China.">
 <meta property="og:title" content="Contact Shancheng Electric">
-<meta property="og:description" content="Prepare an inquiry draft or download the product catalogue.">
+<meta property="og:description" content="Send an inquiry directly to our engineering team or download the product catalogue.">
+<meta property="og:image" content="https://www.shanchengelectric.com/img/box-b1-3way.jpg">
 <link rel="icon" type="image/png" href="img/logos/favicon-64.png">
 <link rel="apple-touch-icon" href="img/logos/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/site.css?v=34">
@@ -51,11 +52,12 @@
     <label>Model / part number<input name="model" placeholder="e.g. BSZZ-15B1"></label>
     <label>Annual quantity<input name="qty" placeholder="e.g. 500 pcs"></label>
     <label class="full">Requirements<textarea name="msg" placeholder="Dimensions, terminal count, delivery date or drawing reference…"></textarea></label>
+    <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
     <label>Full name<input name="name" autocomplete="name" placeholder="Jane Miller"></label>
     <label>Company<input name="company" autocomplete="organization" placeholder="Company name"></label>
-    <label>Business email<input type="email" name="email" autocomplete="email" placeholder="you@company.com"></label>
+    <label>Business email<input type="email" name="email" autocomplete="email" placeholder="you@company.com" required></label>
     <label>Country<input name="country" autocomplete="country-name" placeholder="Germany"></label>
-    <button class="pill full" type="submit" disabled>Create inquiry draft</button>
+    <button class="pill full" type="submit" disabled>Send inquiry &amp; prepare draft</button>
     <div class="full" id="draftResult" hidden>
       <label>Your inquiry<textarea readonly id="draftText" rows="10" spellcheck="false"></textarea></label>
       <p id="draftStatus" class="draft-note" role="status"></p>
@@ -91,7 +93,7 @@
   <p>© 2026 Chongqing Shancheng Electric Appliance Limited Company</p>
 </div></div></footer>
 
-<script src="assets/inquiry.js?v=4"></script>
+<script src="assets/inquiry.js?v=5"></script>
 <script src="assets/site.js?v=22"></script>
 </body>
 </html>

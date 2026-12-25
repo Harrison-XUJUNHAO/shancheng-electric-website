@@ -6,7 +6,7 @@
   const art = document.querySelector('[data-where]');
   if (!art) return;
 
-  /* ---- frame-sequence version (Blender render, 3D渲染/输出/where.js → window.WHERE_SEQ) ----
+  /* ---- frame-sequence version (Blender render -> window.WHERE_SEQ) ----
      { frames, width, height, path, mobilePath, mobileFrames, mobileWidth, mobileHeight, pattern ("frame_000.webp" or "{000}"/"###"),
        background, stages: [{ id, range:[a,b] }] (also [a,…] or [[a,b],…]) → which .where-step / dot is on,
        labels: [{ id, title, spec, side, at, until, anchors:[[x,y]|null per frame], mobileAnchors }] }   anchors in frame px.

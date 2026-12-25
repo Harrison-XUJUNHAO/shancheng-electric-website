@@ -210,7 +210,7 @@ const labelOp = (p, at, until) => clamp((p - (at ?? .55) + .03) / .07) * (until 
    path: folder (frame_000.webp…) or pattern with ###; relative paths resolve from EXPLODE.base.
    Optional: mobileWidth/mobileHeight, label.mobileAnchors, label.side (-1|1), label.at (fade-in progress), label.gap (px). */
 let seqGen = 0;
-/* wording fixes on top of seq.js, per the product master sheet (外贸/03_客户资料/…主表): the B1 cover is knob-locked and chain-retained, not hinged */
+/* wording fixes on top of seq.js, per the product master sheet: the B1 cover is knob-locked and chain-retained, not hinged */
 const LABEL_FIX = { cover: { spec: 'Locking knob · stainless-steel chain' }, o_ring: { spec: 'No oil leak at 0.2 MPa, 100 °C' } };
 /* v9: the close-up at the end of the render is not used: only the explode part (desktop frames 0–59, phone 0–29).
    seq.js label timings are fractions of the full 90-frame run, so they are re-scaled to the shorter one; labels listed in DROP are not shown */
