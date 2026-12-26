@@ -32,8 +32,10 @@
   const emailLink = $('#emailDraft');
   const submit = $('button[type=submit]');
   let submitting = false;
+  let lastDelivered = false;
   const reset = () => {
     if (submitting) return;
+    lastDelivered = false;
     result.hidden = true;
     status.textContent = output.value = '';
     if (emailLink) emailLink.href = 'mailto:' + SALES_EMAIL;
@@ -51,7 +53,7 @@
     const req = selected('req'), product = selected('product');
     const interest = {
       quote: 'Please quote for the product below.',
-      sample: 'Could you confirm sample availability and shipping details?',
+      sample: 'Could you confirm evaluation sample availability, sample fee and courier details?',
       datasheet: 'Please share the relevant datasheet and available drawings.',
       audit: 'I would like to arrange a factory audit or visit.'
     };
@@ -88,10 +90,12 @@
     const emailVal = get('email');
     let delivered = false;
     submitting = true;
+    const lockable = [...form.querySelectorAll('input, select, textarea, button')].filter(el => el !== output);
+    const prevDisabled = lockable.map(el => el.disabled);
+    const origLabel = submit.textContent;
     try {
       if (!honeyVal && emailVal && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(emailVal) && location.protocol.startsWith('http')) {
-        submit.disabled = true;
-        const origLabel = submit.textContent;
+        lockable.forEach(el => { el.disabled = true; });
         submit.textContent = 'Sending inquiry…';
         try {
           const ctrl = new AbortController();
@@ -125,7 +129,7 @@
         } catch {
           delivered = false;
         } finally {
-          submit.disabled = false;
+          lockable.forEach((el, idx) => { el.disabled = prevDisabled[idx]; });
           submit.textContent = origLabel;
         }
       }
@@ -133,10 +137,11 @@
       submitting = false;
     }
 
+    lastDelivered = delivered;
     output.value = draftContent;
     if (emailLink) emailLink.href = mailtoHref;
     status.textContent = delivered
-      ? 'Inquiry sent directly to ' + SALES_EMAIL + '. We will reply within 1 business day (copy saved below for your records).'
+      ? 'Inquiry sent directly to ' + SALES_EMAIL + '. Our engineering team will review your specifications and follow up (copy saved below; only open in email if you wish to attach CAD drawings).'
       : (mailtoTruncated
         ? 'Full draft ready below. Because the message is long, use Copy text or Download .txt and send to ' + SALES_EMAIL + '.'
         : 'Draft ready for ' + SALES_EMAIL + '. Open in your email app (attach drawings there), or copy / download it.');
@@ -148,12 +153,18 @@
     const text = output.value;
     try {
       await navigator.clipboard.writeText(text);
-      if (output.value === text) status.textContent = 'Draft copied to your clipboard. Send to ' + SALES_EMAIL + '.';
+      if (output.value === text) {
+        status.textContent = lastDelivered
+          ? 'Draft copied to your clipboard (your inquiry has already been sent to ' + SALES_EMAIL + ').'
+          : 'Draft copied to your clipboard. Send to ' + SALES_EMAIL + '.';
+      }
     } catch {
       if (output.value !== text) return;
       output.focus();
       output.select();
-      status.textContent = 'Text selected. Copy it and send to ' + SALES_EMAIL + ', or download the file.';
+      status.textContent = lastDelivered
+        ? 'Text selected for your records (your inquiry has already been sent to ' + SALES_EMAIL + ').'
+        : 'Text selected. Copy it and send to ' + SALES_EMAIL + ', or download the file.';
     }
   });
   $('#saveDraft').addEventListener('click', () => {

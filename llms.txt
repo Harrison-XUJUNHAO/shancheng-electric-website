@@ -8,7 +8,7 @@
 - **Manufacturing Entity:** Chongqing Shancheng Electric Appliance Ltd. (重庆山城电器厂有限公司), founded 1983, Banan District, Chongqing, China
 - **International Sales, Quotations & Export Orders:** Chongqing Shancheng New High Voltage Instrument Transformer Co., Ltd. (重庆山城新高压互感器有限公司)
 - **Certifications:** ISO 9001, ISO 14001, ISO 45001; China SRDI ("Specialised & Innovative") Enterprise
-- **Key OEM Track Record:** Partnered with ABB since 1988; CT terminal plate supplier to ABB Chongqing since 1998 (inside ABB's global sourcing system); also supplies China XD Group, TBEA, Shandong Electrical Engineering & Equipment, Changzhou Sieyuan Toshiba, and Chongqing Borui. Components deployed on UHV projects (Baihetan UHVDC, Hami–Chongqing UHVDC, Zhundong–Wannan UHVDC, Aba–Chengdu East UHVAC) and exported via OEM equipment to 12+ countries (USA, Brazil, Saudi Arabia, Sweden, Russia, Canada, India, Vietnam, etc.).
+- **Key OEM Track Record:** Partnered with Chongqing Transformer Plant since 1988 and ABB Chongqing since 1998; CT terminal plate supplier to ABB Chongqing since 1998 (inside ABB's global sourcing system); also supplies China XD Group, TBEA, Shandong Electrical Engineering & Equipment, Changzhou Sieyuan Toshiba, and Chongqing Borui. Components deployed on UHV projects (Baihetan UHVDC, Hami–Chongqing UHVDC, Zhundong–Wannan UHVDC, Aba–Chengdu East UHVAC) and exported via OEM equipment to 12+ countries (USA, Brazil, Saudi Arabia, Sweden, Russia, Canada, India, Vietnam, etc.).
 
 ## Core Product Categories
 1. **Cast-Epoxy CT Terminal Plates for Power Transformers**
@@ -53,7 +53,6 @@
 - **Website:** https://www.shanchengelectric.com/contact.html
 - **WhatsApp:** https://wa.me/ShanChengElectric
 - **LinkedIn:** https://www.linkedin.com/in/harrison-xu-shancheng-electric/
-- **Facebook:** https://www.facebook.com/profile.php?id=100005274076876
 
 ## Engineering Guides & Regional Pages
 - CT Terminal Plate Selection Guide: https://www.shanchengelectric.com/guides/ct-terminal-plate-selection-guide.html
