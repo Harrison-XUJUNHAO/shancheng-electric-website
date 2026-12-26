@@ -60,3 +60,8 @@
 - Oil-Immersed Bushing CTs (LR/LRB) & UHV Guide: https://www.shanchengelectric.com/guides/bushing-ct-uhv-guide.html
 - Switchgear, Outdoor Instrument Transformers & VFD Sensors Guide: https://www.shanchengelectric.com/guides/mv-instrument-transformers-vfd-guide.html
 - Regional Language Pages: /de/ (German), /ru/ (Russian), /es/ (Spanish), /pt/ (Portuguese), /ar/ (Arabic), /id/ (Indonesian), /th/ (Thai), /fr/ (French)
+
+- https://www.shanchengelectric.com/guides/bszz-terminal-plate-dimensions-drawing-guide.html
+- https://www.shanchengelectric.com/guides/oil-tight-ct-terminal-box-leakage-fix.html
+- https://www.shanchengelectric.com/guides/bushing-ct-accuracy-class-02s-5p20-px-guide.html
+- https://www.shanchengelectric.com/guides/transformer-seals-fvmq-fkm-acm-comparison.html
