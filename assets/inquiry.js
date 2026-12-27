@@ -100,31 +100,34 @@
         try {
           const ctrl = new AbortController();
           const timer = setTimeout(() => ctrl.abort(), 6000);
-          const res = await fetch('https://formsubmit.co/ajax/' + SALES_EMAIL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            signal: ctrl.signal,
-            body: JSON.stringify({
-              _subject: '[Website Inquiry] ' + subject,
-              _replyto: emailVal,
-              _template: 'table',
-              _captcha: 'false',
-              _honey: honeyVal,
-              Request: req,
-              Product: product,
-              Model: get('model') || '-',
-              AnnualQuantity: get('qty') || '-',
-              BuyerName: get('name') || '-',
-              Company: get('company') || '-',
-              Email: emailVal,
-              Country: get('country') || '-',
-              Message: get('msg') || '-'
-            })
-          });
-          clearTimeout(timer);
-          if (res.ok) {
-            const json = await res.json().catch(() => ({}));
-            if (json && (json.success === 'true' || json.success === true)) delivered = true;
+          try {
+            const res = await fetch('https://formsubmit.co/ajax/' + SALES_EMAIL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              signal: ctrl.signal,
+              body: JSON.stringify({
+                _subject: '[Website Inquiry] ' + subject,
+                _replyto: emailVal,
+                _template: 'table',
+                _captcha: 'false',
+                _honey: honeyVal,
+                Request: req,
+                Product: product,
+                Model: get('model') || '-',
+                AnnualQuantity: get('qty') || '-',
+                BuyerName: get('name') || '-',
+                Company: get('company') || '-',
+                Email: emailVal,
+                Country: get('country') || '-',
+                Message: get('msg') || '-'
+              })
+            });
+            if (res.ok) {
+              const json = await res.json().catch(() => ({}));
+              if (json && (json.success === 'true' || json.success === true)) delivered = true;
+            }
+          } finally {
+            clearTimeout(timer);
           }
         } catch {
           delivered = false;
