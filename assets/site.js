@@ -120,3 +120,7 @@
   document.querySelectorAll('.tnav button').forEach(b => b.addEventListener('click', () => strip.scrollBy({ left: step() * +b.dataset.t, behavior: 'smooth' })));
   strip.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
 })();
+
+document.addEventListener('click',e=>{document.querySelectorAll('details.lang-dd[open]').forEach(d=>{if(!d.contains(e.target))d.removeAttribute('open');});},true);
+document.querySelectorAll('details.lang-dd').forEach(d=>{d.addEventListener('toggle',()=>{if(d.open){const n=document.getElementById('nav');if(n){n.classList.remove('open');const m=n.querySelector('.menu');if(m)m.setAttribute('aria-expanded','false');}}});});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('details.lang-dd[open]').forEach(d=>{d.removeAttribute('open');const s=d.querySelector('summary');if(s)s.focus();});});
