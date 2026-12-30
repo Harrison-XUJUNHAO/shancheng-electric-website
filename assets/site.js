@@ -2,51 +2,12 @@
 (() => {
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  /* nav: dark glass over [data-nav="dark"] sections; mobile menu toggle */
-  const nav = document.getElementById('nav'), darks = $$('[data-nav="dark"]');
-  const navTone = () => nav.classList.toggle('on-dark', darks.some(d => { const b = d.getBoundingClientRect(); return b.top <= 24 && b.bottom > 24; }));
-  if (darks.length) { addEventListener('scroll', navTone, { passive: true }); navTone(); }
-  const menu = nav.querySelector('.menu');
-  if (menu) {
-    const setMenu = open => {
-      nav.classList.toggle('open', open);
-      menu.setAttribute('aria-expanded', String(open));
-    };
-    menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-    document.addEventListener('click', e => {
-      if (nav.classList.contains('open') && (!nav.contains(e.target) || e.target.closest('a'))) setMenu(false);
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); }
-    });
-    matchMedia('(max-width:900px)').addEventListener('change', () => setMenu(false));
-  }
-
-
   /* reveal: .reveal blocks fade in once scrolled into view */
   const rv = $$('.reveal');
   if (!('IntersectionObserver' in window)) rv.forEach(r => r.classList.add('in'));
   else {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
     rv.forEach(r => io.observe(r));
-  }
-
-  /* contracts: one card per window.CONTRACTS entry (assets/contracts.js); every page of a contract is a [data-zoom] in that card's gallery */
-  const crow = document.querySelector('[data-contracts]');
-  if (crow && window.CONTRACTS) {
-    const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-    crow.innerHTML = CONTRACTS.map(c => {
-      const pages = (c.pages || []).map(x => typeof x === 'string' ? { src: x } : x), cap = `${c.type} · ${c.client} · ${c.year}`;
-      if (!pages.length) return '';
-      const cover = c.cover ? (typeof c.cover === 'string' ? { src: c.cover } : c.cover) : null;
-      const first = cover || pages[0], rest = cover ? pages : pages.slice(1);
-      const firstCap = cover ? `${cap} · cover & seals` : `${cap}${pages.length > 1 ? ' · page 1' : ''}`;
-      const extra = rest.map((x, k) => `<i hidden data-zoom="${esc(x.large || x.src)}" data-cap="${esc(cap)} · page ${cover ? k + 1 : k + 2}"></i>`).join('');
-      return `<figure class="doc" data-gallery><div class="pg" data-zoom="${esc(first.large || first.src)}" data-cap="${esc(firstCap)}">`
-        + `<img src="${esc(first.src)}" alt="Redacted ${esc(c.type.toLowerCase())}, ${esc(c.client)}" loading="lazy" decoding="async">`
-        + (pages.length > 1 ? `<em>${pages.length} pages</em>` : '') + `</div>${extra}`
-        + `<figcaption><b>${esc(c.client)}</b>${esc(c.type)} · ${esc(c.year)}${c.scope ? ' · ' + esc(c.scope) : ''}</figcaption></figure>`;
-    }).join('');
   }
 
   /* lightbox: any [data-zoom] opens big (data-zoom = large image, else its <img>); ‹ › walk its [data-gallery] group */
@@ -121,6 +82,31 @@
   strip.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
 })();
 
-document.addEventListener('click',e=>{document.querySelectorAll('details.lang-dd[open]').forEach(d=>{if(!d.contains(e.target))d.removeAttribute('open');});},true);
-document.querySelectorAll('details.lang-dd').forEach(d=>{d.addEventListener('toggle',()=>{if(d.open){const n=document.getElementById('nav');if(n){n.classList.remove('open');const m=n.querySelector('.menu');if(m)m.setAttribute('aria-expanded','false');}}});});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('details.lang-dd[open]').forEach(d=>{d.removeAttribute('open');const s=d.querySelector('summary');if(s)s.focus();});});
+/* Keep earlier catalogue links and QR codes usable after the homepage move. */
+(() => {
+  const bar = document.querySelector('.mobile-actions');
+  if (!bar) return;
+  const destinations = new Map([
+    ['#factory', 'about.html#factory'],
+    ['#cases', 'cases/abb.html'],
+    ['#tests', 'products/terminal-plates.html#tests'],
+    ['#why', 'products/terminal-plates.html#why'],
+    ['#certified', 'quality.html']
+  ]);
+  const redirect = () => {
+    const target = destinations.get(location.hash);
+    if (target) location.replace(target);
+  };
+  redirect();
+  addEventListener('hashchange', redirect);
+  const hero = document.getElementById('top');
+  const quote = document.getElementById('quote');
+  const sync = () => {
+    bar.hidden = hero.getBoundingClientRect().bottom > 48 ||
+      quote.getBoundingClientRect().top <= innerHeight;
+  };
+  addEventListener('scroll', sync, { passive: true });
+  addEventListener('resize', sync);
+  addEventListener('pageshow', sync);
+  sync();
+})();

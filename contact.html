@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://www.shanchengelectric.com/img/box-b1-3way.jpg">
 <link rel="icon" type="image/png" href="img/logos/favicon-64.png">
 <link rel="apple-touch-icon" href="img/logos/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/site.css?v=35">
+<link rel="stylesheet" href="assets/site.css?v=36">
 <!-- seo -->
 <link rel="canonical" href="https://www.shanchengelectric.com/contact.html">
 <meta property="og:url" content="https://www.shanchengelectric.com/contact.html">
@@ -20,12 +20,48 @@
 </head>
 <body>
 
-<nav id="nav"><div class="wrap">
+<nav id="nav" aria-label="Main"><div class="wrap">
   <a class="logo" href="index.html"><img src="img/logos/shancheng-mark.webp" alt="" width="33" height="22">Shancheng <span>Electric</span></a>
-  <div class="links"><a href="products/uhv-components.html" title="Main components for UHV (1000 kV) power transformers">UHV Parts</a><a href="products/switchgear-transformers.html" title="Instrument transformers for switchgear and gas-insulated cabinets, 35 kV and below">Switchgear</a><a href="products/outdoor-transformers.html" title="Outdoor dry-type and oil-immersed instrument transformers">Outdoor</a><a href="products/vfd-sensors.html" title="Sensors for variable-frequency drive cabinets, up to 35 kV">Sensors</a><a href="cases/abb.html">ABB Story</a><a href="quality.html">Quality<span class="nl"> &amp; Certificates</span></a><a href="about.html">About</a><a class="on" href="contact.html">Contact</a></div>
-  <a class="pill" href="#quoteForm">Get a quote</a>
+  <div class="links" id="nav-links">
+    <div class="nav-group">
+      <button type="button" aria-expanded="false" aria-controls="nav-products">Products <span aria-hidden="true">▾</span></button>
+      <div class="nav-panel" id="nav-products" hidden>
+        <a href="products/uhv-components.html">UHV Transformer Components</a>
+        <a href="products/terminal-plates.html">CT Terminal Plates</a>
+        <a href="products/terminal-boxes.html">CT Terminal Boxes</a>
+        <a href="products/switchgear-transformers.html">Switchgear &amp; GIS Transformers</a>
+        <a href="products/outdoor-transformers.html">Outdoor Transformers</a>
+        <a href="products/vfd-sensors.html">VFD Sensors</a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <button type="button" aria-expanded="false" aria-controls="nav-references">References <span aria-hidden="true">▾</span></button>
+      <div class="nav-panel" id="nav-references" hidden>
+        <a href="about.html#project-references">Global Project References</a>
+        <a href="cases/abb.html">Hitachi Energy (formerly ABB) Case</a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <button type="button" aria-expanded="false" aria-controls="nav-resources">Resources <span aria-hidden="true">▾</span></button>
+      <div class="nav-panel" id="nav-resources" hidden>
+        <a href="files/Shancheng_Electric_Product_Catalogue_2026.pdf?v=92df9a8f0c" download>Product Catalogue (PDF)</a>
+        <a href="files/Shancheng_Electric_Buyer_Kit_2026.zip?v=7335af7ded" download>Catalogue &amp; Company Profile (ZIP)</a>
+        <a href="guides/global-specification-index.html">Engineering Guides</a>
+        <a href="quality.html">Quality &amp; Certificates</a>
+        <a href="contact.html?req=datasheet">Request CAD Drawings</a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <button type="button" aria-expanded="false" aria-controls="nav-company">Company <span aria-hidden="true">▾</span></button>
+      <div class="nav-panel" id="nav-company" hidden>
+        <a href="about.html">About Shancheng</a>
+        <a href="contact.html" aria-current="page">Contact Us</a>
+      </div>
+    </div>
+  </div>
+  <a class="pill" href="#quoteForm">Get a Quote</a>
   <details class="lang-dd"><summary aria-label="Switch language"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>EN</span><span aria-hidden="true" style="font-size:10px;opacity:.7">▾</span></summary><div class="lang-menu" role="menu"><a class="cur" href="/" hreflang="en">English<span>EN</span></a><a href="/de/" hreflang="de">Deutsch<span>DE</span></a><a href="/ru/" hreflang="ru">Русский<span>RU</span></a><a href="/es/" hreflang="es">Español<span>ES</span></a><a href="/pt/" hreflang="pt">Português<span>PT</span></a><a href="/ar/" hreflang="ar" dir="rtl">العربية<span>AR</span></a><a href="/id/" hreflang="id">Bahasa Indonesia<span>ID</span></a><a href="/th/" hreflang="th">ภาษาไทย<span>TH</span></a><a href="/fr/" hreflang="fr">Français<span>FR</span></a></div></details>
-  <button class="menu" aria-label="Menu" aria-expanded="false"><i></i></button>
+  <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><i></i></button>
 </div></nav>
 
 <section class="gray quote" id="form"><div class="wrap">
@@ -33,14 +69,14 @@
     <div class="crumb"><a href="index.html">Home</a> › Contact</div>
     <div class="eyebrow">Contact</div>
     <h1>Prepare your<br>inquiry.</h1>
-    <p class="lead">Choose a product and describe what you need. Open your draft in your email app to send to <a href="mailto:sales@shanchengelectric.com">sales@shanchengelectric.com</a>, or copy / download it. Attach drawings separately when you email us.</p>
+    <p class="lead">Send your specifications directly to our sales team. To attach drawings, open the prepared draft in your email app.</p>
     <div class="cinfo">
       <div><b>Email</b><span><a href="mailto:sales@shanchengelectric.com">sales@shanchengelectric.com</a></span></div>
       <div class="social-row"><b>Social</b><span class="social-links">
-        <span class="social-item"><a class="social-btn social-wa" data-social="whatsapp" href="https://wa.me/8618523502160" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.75 4.86-1.27A10 10 0 1 0 12 2Zm5.82 14.12c-.24.68-1.42 1.3-1.97 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.08.15.13.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.12 1.35 2.42 1.5.3.15.47.12.64-.08.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.08.13.08.73-.17 1.41Z"/></svg><span>WhatsApp (+86 185 2350 2160)</span></a> <button type="button" class="social-btn" style="cursor:pointer;background:transparent;border:1px solid #d2d2d7;color:inherit;font-size:12.5px;padding:4px 10px" onclick="navigator.clipboard&&navigator.clipboard.writeText('+86 185 2350 2160').then(()=>{this.textContent='Copied ✓';setTimeout(()=>{this.textContent='Copy No.'},2000)})">Copy No.</button></span>
+        <span class="social-item"><a class="social-btn social-wa" data-social="whatsapp" href="https://wa.me/8618523502160" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.75 4.86-1.27A10 10 0 1 0 12 2Zm5.82 14.12c-.24.68-1.42 1.3-1.97 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.08.15.13.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.12 1.35 2.42 1.5.3.15.47.12.64-.08.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.08.13.08.73-.17 1.41Z"/></svg><span>WhatsApp (+86 185 2350 2160)</span></a> <button type="button" class="social-btn copy-phone" data-phone="+86 185 2350 2160" aria-live="polite">Copy number</button></span>
         <span class="social-item"><a class="social-btn social-li" data-social="linkedin" href="https://www.linkedin.com/in/harrison-xu-shancheng-electric/" target="_blank" rel="noopener noreferrer" aria-label="Harrison Xu on LinkedIn" title="Harrison Xu on LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="#0a66c2"><rect x="2" y="2" width="20" height="20" rx="2"/><circle cx="7" cy="7" r="1.6" fill="white"/><path fill="white" d="M5.6 10h2.8v8.5H5.6zM10.3 10H13v1.2c.6-.9 1.5-1.5 2.8-1.5 2.3 0 3.3 1.4 3.3 4v4.8h-2.8V14c0-1.3-.4-2-1.5-2-1.2 0-1.7.9-1.7 2v4.5h-2.8z"/></svg><span>Harrison Xu on LinkedIn</span></a></span>
       </span></div>
-      <div><b>Buyer Kit</b><span class="cinfo-downloads"><a class="cinfo-zip" href="files/Shancheng_Electric_Buyer_Kit_2026.zip?v=7335af7ded" download>Download full Buyer Kit (ZIP) ↓</a><span class="cinfo-pdfs"><a href="files/Shancheng_Electric_Company_Profile_2026.pdf" download>Company Profile (PDF) ↓</a><a href="files/Shancheng_Electric_Product_Catalogue_2026.pdf" download>Product Catalogue (PDF) ↓</a><a href="files/Shancheng_Electric_Certificates_and_References.pdf?v=bf5328cbac" download>Certificates &amp; References (PDF) ↓</a><a href="index.html#docs">Homepage buyer downloads ›</a></span></span></div>
+      <div><b>Downloads</b><span class="cinfo-downloads"><a class="cinfo-zip" href="files/Shancheng_Electric_Buyer_Kit_2026.zip?v=7335af7ded" download>Catalogue &amp; Company Profile (ZIP)</a><span class="cinfo-pdfs"><a href="files/Shancheng_Electric_Company_Profile_2026.pdf?v=561e2dc2fa" download>Company Profile (PDF) ↓</a><a href="files/Shancheng_Electric_Product_Catalogue_2026.pdf?v=92df9a8f0c" download>Product Catalogue (PDF) ↓</a><a href="files/Shancheng_Electric_Certificates_and_References.pdf?v=5b17b65854" download>Certificates &amp; References (PDF) ↓</a><a href="index.html#docs">Homepage buyer downloads ›</a></span></span></div>
       <div><b>Quality</b><span><a href="quality.html">View certificates ›</a></span></div>
       <div><b>Company</b><span>Chongqing Shancheng Electric Appliance Limited Company</span></div>
       <div><b>Address</b><span>Attached No. 2, No. 39 Jinzhu Street, Yudong Town, Banan District, Chongqing, P.R. China</span></div>
@@ -52,6 +88,21 @@
     <label class="full">Product<select name="product" required><option value="">Choose a product</option><option value="plate">CT terminal plate (BSZZ-2 / 3 / 6)</option><option value="multi">Multi-socket plate (BSZZ-11 – 22)</option><option value="b0">Terminal box BSZZ-5B0</option><option value="b1">Terminal box B1 series</option><option value="b2">Terminal box B2 series</option><option value="bushing">Bushing CT LR(B), oil-immersed</option><option value="gis">GIS instrument transformer</option><option value="it">Switchgear instrument transformer, ≤ 35 kV</option><option value="out">Outdoor instrument transformer</option><option value="vfd">VFD cabinet sensor, ≤ 35 kV</option><option value="custom">Custom, to drawing</option><option value="general">General inquiry</option></select></label>
     <label>Model / part number<input name="model" placeholder="e.g. BSZZ-15B1"></label>
     <label>Annual quantity<input name="qty" placeholder="e.g. 500 pcs"></label>
+    <label class="full">Delivery terms (Incoterms)
+      <select name="incoterm" aria-controls="other-terms">
+        <option value="advise">Please advise / To be discussed</option>
+        <option value="EXW">EXW — Ex Works (Chongqing)</option>
+        <option value="FOB">FOB — Shanghai / Shenzhen / Ningbo</option>
+        <option value="CIF">CIF — Destination port</option>
+        <option value="FCA">FCA — Named place</option>
+        <option value="DAP/DDP">DAP / DDP — Door-to-Door</option>
+        <option value="express">Air Express — DHL / FedEx / UPS</option>
+        <option value="other">Other (please specify)</option>
+      </select>
+    </label>
+    <label class="full" id="other-terms" hidden>Specify delivery terms
+      <input name="incoterm_other" placeholder="e.g. CFR Rotterdam / destination port &amp; terms" disabled>
+    </label>
     <label class="full">Requirements<textarea name="msg" placeholder="Dimensions, terminal count, delivery date or drawing reference…"></textarea></label>
     <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
     <label>Full name<input name="name" autocomplete="name" placeholder="Jane Miller"></label>
@@ -76,25 +127,26 @@
     <div><b>4 · Order</b><span>Confirm minimum quantity, lead time, shipping and payment terms.</span></div>
   </div>
   <div class="acts3" style="margin-top:50px">
-    <div class="act" style="background:var(--gray)"><h3>Buyer kit &amp; PDFs</h3><p>Company profile, product catalogue, certificates and references in one ZIP or individual PDFs.</p><a class="pill" href="files/Shancheng_Electric_Buyer_Kit_2026.zip?v=7335af7ded" download>Download Buyer Kit (ZIP) ↓</a><a class="more" href="files/Shancheng_Electric_Product_Catalogue_2026.pdf" download>Product catalogue (PDF) ↓</a><a class="more" href="index.html#docs" style="margin-top:0">All buyer downloads ›</a></div>
+    <div class="act" style="background:var(--gray)"><h3>Catalogue &amp; company profile</h3><p>Company profile, product catalogue, certificates and references in one ZIP or individual PDFs.</p><a class="pill" href="files/Shancheng_Electric_Buyer_Kit_2026.zip?v=7335af7ded" download>Catalogue &amp; Company Profile (ZIP)</a><a class="more" href="files/Shancheng_Electric_Product_Catalogue_2026.pdf?v=92df9a8f0c" download>Product catalogue (PDF) ↓</a><a class="more" href="index.html#docs" style="margin-top:0">All buyer downloads ›</a></div>
     <div class="act" style="background:var(--gray)"><h3>Terminal plates &amp; boxes</h3><p>Model tables and outline drawings.</p><a class="more" href="products/terminal-plates.html">Plates ›</a><a class="more" href="products/terminal-boxes.html" style="margin-top:0">Boxes ›</a></div>
-    <div class="act" style="background:var(--gray)"><h3>Who we work with</h3><p>CT terminal plates for ABB Chongqing since 1998.</p><a class="more" href="cases/abb.html">Read the ABB story ›</a></div>
+    <div class="act" style="background:var(--gray)"><h3>Who we work with</h3><p>CT terminal plates for Hitachi Energy Chongqing (formerly ABB Chongqing) since 1998.</p><a class="more" href="cases/abb.html">Read the Hitachi Energy (formerly ABB) case ›</a></div>
   </div>
 </div></section>
 
 <footer><div class="wrap"><div>
   <img class="flogo" src="img/logos/shancheng-logo-dark.webp" alt="Shancheng Electric, since 1983" loading="lazy" width="55" height="44">
-  <div class="fquick" aria-label="Social channels and buyer kit">
+  <div class="fquick" aria-label="Social channels and downloads">
   <span class="fquick-slot"><a class="fquick-item fquick-wa" data-social="whatsapp" href="https://wa.me/8618523502160" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.75 4.86-1.27A10 10 0 1 0 12 2Zm5.82 14.12c-.24.68-1.42 1.3-1.97 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.08.15.13.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.12 1.35 2.42 1.5.3.15.47.12.64-.08.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.08.13.08.73-.17 1.41Z"/></svg><span>WhatsApp</span></a></span>
   <span class="fquick-slot"><a class="fquick-item fquick-li" data-social="linkedin" href="https://www.linkedin.com/in/harrison-xu-shancheng-electric/" target="_blank" rel="noopener noreferrer" aria-label="Harrison Xu on LinkedIn" title="Harrison Xu on LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="#0a66c2"><rect x="2" y="2" width="20" height="20" rx="2"/><circle cx="7" cy="7" r="1.6" fill="white"/><path fill="white" d="M5.6 10h2.8v8.5H5.6zM10.3 10H13v1.2c.6-.9 1.5-1.5 2.8-1.5 2.3 0 3.3 1.4 3.3 4v4.8h-2.8V14c0-1.3-.4-2-1.5-2-1.2 0-1.7.9-1.7 2v4.5h-2.8z"/></svg><span>LinkedIn</span></a></span>
-  <span class="fquick-slot"><a class="fquick-item fquick-zip" href="files/Shancheng_Electric_Buyer_Kit_2026.zip?v=7335af7ded" download><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Download Buyer Kit (ZIP)</span></a></span>
+  <span class="fquick-slot"><a class="fquick-item fquick-zip" href="files/Shancheng_Electric_Buyer_Kit_2026.zip?v=7335af7ded" download><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Catalogue &amp; Company Profile (ZIP)</span></a></span>
 </div>
-  <p class="flinks"><a href="products/uhv-components.html">UHV Transformer Components</a><a href="products/terminal-plates.html">CT Terminal Plates</a><a href="products/terminal-boxes.html">CT Terminal Boxes</a><a href="products/switchgear-transformers.html">Switchgear Instrument Transformers</a><a href="products/outdoor-transformers.html">Outdoor Instrument Transformers</a><a href="products/vfd-sensors.html">VFD Sensors</a><a href="cases/abb.html">ABB Story</a><a href="quality.html">Quality &amp; Certificates</a><a href="about.html">About</a><a href="contact.html">Contact</a></p>
+  <p class="flinks"><a href="products/uhv-components.html">UHV Transformer Components</a><a href="products/terminal-plates.html">CT Terminal Plates</a><a href="products/terminal-boxes.html">CT Terminal Boxes</a><a href="products/switchgear-transformers.html">Switchgear Instrument Transformers</a><a href="products/outdoor-transformers.html">Outdoor Instrument Transformers</a><a href="products/vfd-sensors.html">VFD Sensors</a><a href="cases/abb.html">Hitachi Energy (formerly ABB) Case</a><a href="quality.html">Quality &amp; Certificates</a><a href="about.html">About</a><a href="contact.html">Contact</a></p>
   <p>Direct sales inquiries to <a href="mailto:sales@shanchengelectric.com">sales@shanchengelectric.com</a>.</p>
   <p>© 2026 Chongqing Shancheng Electric Appliance Limited Company</p>
 </div></div></footer>
 
-<script src="assets/inquiry.js?v=7"></script>
-<script src="assets/site.js?v=23"></script>
+<script src="assets/inquiry.js?v=8"></script>
+<script src="assets/site.js?v=24"></script>
+<script src="assets/nav.js?v=1"></script>
 </body>
 </html>

@@ -14,14 +14,15 @@
      label  optional { t1, t2, anchor:[x,y] canvas px (assembled), side:-1|1, at }
    While `layers` is empty, the drawn SVG stand-in below is used.
    ===================================================================== */
+const _ASSET_ROOT = /\/(products|cases|guides)\//.test(location.pathname) ? '../' : '';
 const EXPLODE = {
-  base: '3d/',
+  base: _ASSET_ROOT + '3d/',
   canvas: { w: 1920, h: 1080 },
   layers: [],
   /* camera: visible window [centreX, centreY, height] in canvas px, at progress 0 and 1 */
   camera: { from: [960, 560, 760], to: [960, 470, 1080], t: [.02, .4] },
 };
-if (window.EXPLODE_LAYERS) Object.assign(EXPLODE, window.EXPLODE_LAYERS);
+if (window.EXPLODE_LAYERS) Object.assign(EXPLODE, window.EXPLODE_LAYERS, { base: EXPLODE.base });
 
 /* ================= iso drawing kit ================= */
 const NS = 'http://www.w3.org/2000/svg';
@@ -219,7 +220,7 @@ const SEQ_CUT = { desk: 60, mob: 30 }, DROP = new Set(['anti_loosening_spring'])
 const SEQ_V = '20261215-web';
 /* web copies of the render (made by _script/make_web_seq.py: 1600 / 720 wide, edge feather baked in);
    anchors and geometry stay in the original render's pixel space (seq.js width/height) */
-const WEB_SEQ = { desk: 'img/seq/', mob: 'img/seq_m/' };
+const WEB_SEQ = { desk: _ASSET_ROOT + 'img/seq/', mob: _ASSET_ROOT + 'img/seq_m/' };
 
 /* ================= frame store: shared by the explode and the where players =================
    Downloads every frame (ends first, then bisection, frames near `want` jump the queue, ≤6 in flight, 2 retries),

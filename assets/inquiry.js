@@ -12,6 +12,30 @@
     if (value && [...select.options].some(option => option.value === value)) select.value = value;
   }
 
+  const terms = form.elements.namedItem('incoterm');
+  const other = form.elements.namedItem('incoterm_other');
+  const syncTerms = () => {
+    const custom = terms.value === 'other';
+    $('#other-terms').hidden = other.disabled = !custom;
+    other.required = custom;
+    if (!custom) other.value = '';
+  };
+  terms.addEventListener('change', syncTerms);
+  form.addEventListener('reset', () => queueMicrotask(syncTerms));
+  window.addEventListener('pageshow', syncTerms);
+  syncTerms();
+
+  const copyPhone = document.querySelector('[data-phone]');
+  copyPhone?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(copyPhone.dataset.phone);
+      copyPhone.textContent = 'Copied ✓';
+      setTimeout(() => { copyPhone.textContent = 'Copy number'; }, 2000);
+    } catch {
+      window.prompt('Copy WhatsApp number', copyPhone.dataset.phone);
+    }
+  });
+
   /* Safe Unicode-aware truncation by URI-encoded length (never splits surrogate pairs). */
   const encodeCap = (text, maxEncoded, suffix = '') => {
     const clean = String(text || '').replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '');
@@ -51,6 +75,7 @@
     const honeyVal = get('_honey');
     const selected = key => form.elements.namedItem(key).selectedOptions[0].textContent;
     const req = selected('req'), product = selected('product');
+    const deliveryTerms = get('incoterm') === 'other' ? get('incoterm_other') : selected('incoterm');
     const interest = {
       quote: 'Please quote for the product below.',
       sample: 'Could you confirm evaluation sample availability, sample fee and courier details?',
@@ -59,7 +84,8 @@
     };
     const details = [
       ['Product', product], ['Model / part number', get('model')],
-      ['Annual quantity', get('qty')], ['Country', get('country')]
+      ['Annual quantity', get('qty')], ['Country', get('country')],
+      ['Delivery terms (Incoterms)', deliveryTerms]
     ].filter(([, value]) => value).map(([label, value]) => label + ': ' + value);
     const signature = [get('name'), get('company'), get('email')].filter(Boolean).join('\n');
     const subject = req + ' — ' + (get('model') || product);
@@ -118,6 +144,7 @@
                 BuyerName: get('name') || '-',
                 Company: get('company') || '-',
                 Email: emailVal,
+                DeliveryTerms: deliveryTerms,
                 Country: get('country') || '-',
                 Message: get('msg') || '-'
               })
@@ -183,9 +210,9 @@
   submit.disabled = false;
   const hint = $('#draftHint');
   hint.textContent = '';
-  hint.append('Submits your inquiry directly to ');
+  hint.append('Sends via FormSubmit to ');
   const a = document.createElement('a');
   a.href = 'mailto:' + SALES_EMAIL;
   a.textContent = SALES_EMAIL;
-  hint.append(a, ' (via FormSubmit) and prepares a local draft below so you can also attach CAD drawings in your email app.');
+  hint.append(a, '. A draft is also saved below for emailing drawings.');
 })();

@@ -17,7 +17,8 @@
   if (WS && WS.frames && typeof frameStore === 'function') return whereSeq(WS);
 
   function whereSeq(S) {
-    const WEB = { desk: ['img/where_seq/', 1920], mob: ['img/where_seq_m/', 720] }, V = '20261215-where1';
+    const _ROOT = /\/(products|cases|guides)\//.test(location.pathname) ? '../' : '';
+    const WEB = { desk: [_ROOT + 'img/where_seq/', 1920], mob: [_ROOT + 'img/where_seq_m/', 720] }, V = '20261215-where1';
     const clamp = v => Math.min(1, Math.max(0, v));
     const mob = matchMedia('(max-width:734px)').matches && !!S.mobilePath, [dir, webW] = WEB[mob ? 'mob' : 'desk'];
     const N = (mob && S.mobileFrames) || S.frames, fw = (mob && S.mobileWidth) || S.width, fh = (mob && S.mobileHeight) || S.height;
@@ -33,7 +34,7 @@
     let W = 0, H = 0, dpr = 1, geo = null;
     const resize = () => {
       const w = art.clientWidth, h = art.clientHeight, d = Math.min(devicePixelRatio || 1, mob ? 1.5 : 2);
-      if (w === W && h === H && d === dpr) return false;
+      if (geo && w === W && h === H && d === dpr) return false;
       W = w; H = h; dpr = d; cv.width = Math.round(w * d); cv.height = Math.round(h * d);
       const lo = Math.min(W / fw, H / fh), hi = Math.max(W / fw, H / fh);
       const s = hi / lo < 1.1 ? hi : lo;                                                    // fill the box when that crops < 10 %, else contain (ground = box colour)

@@ -14,6 +14,8 @@
   vid.defaultMuted = true;
   vid.playsInline = true;
   vid.loop = true;
+  vid.defaultPlaybackRate = 0.55;
+  vid.playbackRate = 0.55;
 
   const tryPlay = () => {
     if (!seen || document.hidden) {
