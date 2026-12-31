@@ -35,7 +35,7 @@ h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.025em;margin-bottom:28px}
 /* Crisp Architectural Quick-Download Strip */
 #docs{padding:0;border-bottom:1px solid #e2e8f0;background:#f8fafc}
 #docs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
-#docs a{display:flex;align-items:center;justify-content:center;padding:18px 12px;color:#0f172a;font-size:13.5px;font-weight:600;border-right:1px solid #e2e8f0;text-align:center;white-space:nowrap;transition:background .15s,color .15s}
+#docs a{display:flex;align-items:center;justify-content:center;padding:14px 12px;color:#0f172a;font-size:13.5px;line-height:1.3;font-weight:600;border-right:1px solid #e2e8f0;text-align:center;transition:background .15s,color .15s}
 #docs a:last-child{border-right:0}
 #docs a:hover{background:#eff6ff;color:#0056ad}
 

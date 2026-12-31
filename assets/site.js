@@ -101,9 +101,13 @@
   addEventListener('hashchange', redirect);
   const hero = document.getElementById('top');
   const quote = document.getElementById('quote');
+  const explode = document.getElementById('explode');
   const sync = () => {
+    const inExplode = explode && explode.getBoundingClientRect().top <= innerHeight &&
+      explode.getBoundingClientRect().bottom > 48;
     bar.hidden = hero.getBoundingClientRect().bottom > 48 ||
-      quote.getBoundingClientRect().top <= innerHeight;
+      quote.getBoundingClientRect().top <= innerHeight ||
+      !!inExplode;
   };
   addEventListener('scroll', sync, { passive: true });
   addEventListener('resize', sync);

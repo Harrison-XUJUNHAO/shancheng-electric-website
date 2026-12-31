@@ -21,6 +21,7 @@
     if (!custom) other.value = '';
   };
   terms.addEventListener('change', syncTerms);
+  other.addEventListener('input', () => other.setCustomValidity(''));
   form.addEventListener('reset', () => queueMicrotask(syncTerms));
   window.addEventListener('pageshow', syncTerms);
   syncTerms();
@@ -73,6 +74,12 @@
     const data = new FormData(form);
     const get = key => String(data.get(key) || '').trim();
     const honeyVal = get('_honey');
+    if (get('incoterm') === 'other' && !get('incoterm_other')) {
+      other.setCustomValidity('Please specify your delivery terms.');
+      other.reportValidity();
+      other.focus();
+      return;
+    }
     const selected = key => form.elements.namedItem(key).selectedOptions[0].textContent;
     const req = selected('req'), product = selected('product');
     const deliveryTerms = get('incoterm') === 'other' ? get('incoterm_other') : selected('incoterm');

@@ -1067,3 +1067,4 @@ nav.on-dark .lang-menu a:hover,nav.on-dark .lang-menu a.cur{background:rgba(41,1
 #nav.on-dark .nav-group>button:hover,#nav.on-dark .lang-dd>summary:hover{color:#7dd3fc}
 #nav.on-dark .lang-dd>summary{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.06)}
 #nav.on-dark .menu i,#nav.on-dark .menu i::before,#nav.on-dark .menu i::after{background:#f8fafc}
+@media(max-width:900px){#nav.on-dark .links .nav-group>button,#nav.on-dark .links a{color:#0f172a}#nav.on-dark .links .nav-group>button:hover,#nav.on-dark .links a:hover{color:#0056ad}}
